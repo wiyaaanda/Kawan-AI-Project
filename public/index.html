@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Kawan AI — Teman Cerita Virtual oleh Noor Wiyanda Hasby</title>
+  <meta name="author" content="Noor Wiyanda Hasby">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Main JavaScript -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <div class="app-container">
+    
+    <!-- ==========================================
+         1. ONBOARDING SCREEN
+         ========================================== -->
+    <div id="onboardingScreen" class="screen onboarding-screen">
+      <span class="project-badge">✨ Kawan AI Project</span>
+
+      <div class="mascot-wrapper">
+        <div id="mascotAvatar" class="mascot-avatar wanita">
+          <!-- SVG Icon -->
+          <svg id="mascotSvg" viewBox="0 0 24 24">
+            <path d="M12 2a5 5 0 0 1 5 5c0 2.3-1.5 4.3-3.6 4.8C16.8 12.8 19 15.1 19 18v1H5v-1c0-2.9 2.2-5.2 5.6-6.2C8.5 11.3 7 9.3 7 7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3c0 1.7 1.3 3 3 3s3-1.3 3-3a3 3 0 0 0-3-3z"/>
+          </svg>
+        </div>
+        <div class="badge-status"></div>
+      </div>
+
+      <div class="onboarding-header">
+        <h1>Hai, Kenalan Yuk! 👋</h1>
+        <p>Teman ngobrol virtual yang selalu ada buat dengerin cerita, keluh kesah, atau sekadar nemenin hari-harimu.</p>
+      </div>
+
+      <form id="onboardingForm" class="onboarding-form">
+        <div class="form-group">
+          <label for="namaInput">Nama panggilan kamu</label>
+          <input 
+            type="text" 
+            id="namaInput" 
+            class="form-control" 
+            placeholder="Contoh: Budi, Sarah, Rio" 
+            required 
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="tanggalLahirInput">Tanggal lahir</label>
+          <input 
+            type="date" 
+            id="tanggalLahirInput" 
+            class="form-control" 
+            required 
+          />
+        </div>
+
+        <!-- User Gender Selection -->
+        <div class="form-group">
+          <label>Jenis kelamin kamu</label>
+          <div class="pill-group">
+            <div class="pill-option">
+              <input type="radio" id="jkLaki" name="jenisKelamin" value="Laki-laki" checked>
+              <label for="jkLaki" class="pill-label">
+                <span>👨 Laki-laki</span>
+              </label>
+            </div>
+            <div class="pill-option">
+              <input type="radio" id="jkPerempuan" name="jenisKelamin" value="Perempuan">
+              <label for="jkPerempuan" class="pill-label">
+                <span>👩 Perempuan</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Profile Selection -->
+        <div class="form-group">
+          <label>Karakter Kawan (Gender AI)</label>
+          <div class="pill-group">
+            <div class="pill-option wanita-opt">
+              <input type="radio" id="kawanWanita" name="genderKawan" value="Wanita" checked>
+              <label for="kawanWanita" class="pill-label">
+                <span>👩 Teman Wanita</span>
+              </label>
+            </div>
+            <div class="pill-option laki-opt">
+              <input type="radio" id="kawanLaki" name="genderKawan" value="Laki-laki">
+              <label for="kawanLaki" class="pill-label">
+                <span>👨 Teman Laki-laki</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="btnStart" class="btn-submit">
+          <span>Mulai Ngobrol</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <div id="errorToast" class="error-toast"></div>
+
+        <div class="app-credit">
+          Dibuat dengan ❤️ oleh <strong>Noor Wiyanda Hasby</strong>
+        </div>
+      </form>
+    </div>
+
+    <!-- ==========================================
+         2. CHAT SCREEN
+         ========================================== -->
+    <div id="chatScreen" class="screen chat-screen hidden">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="chat-user-info">
+          <div id="chatHeaderAvatar" class="avatar-sm wanita">
+            <svg id="chatHeaderSvg" viewBox="0 0 24 24">
+              <path d="M12 2a5 5 0 0 1 5 5c0 2.3-1.5 4.3-3.6 4.8C16.8 12.8 19 15.1 19 18v1H5v-1c0-2.9 2.2-5.2 5.6-6.2C8.5 11.3 7 9.3 7 7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3c0 1.7 1.3 3 3 3s3-1.3 3-3a3 3 0 0 0-3-3z"/>
+            </svg>
+          </div>
+          <div class="chat-title-group">
+            <h2 id="chatHeaderTitle">Kawan AI</h2>
+            <p id="chatHeaderSub"><span class="online-dot"></span> Online & ready to talk</p>
+          </div>
+        </div>
+        
+        <button id="btnReset" title="Mulai ulang sesi" class="btn-reset">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 4v6h-6"></path>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="messagesContainer" class="messages-container">
+        <div class="date-divider">
+          <span>Hari ini</span>
+        </div>
+      </div>
+
+      <!-- Chat Input Area -->
+      <form id="chatForm" class="chat-input-area">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="messageInput" 
+            class="chat-input" 
+            placeholder="Tulis pesan ke Kawan..." 
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" id="btnSend" class="btn-send" title="Kirim">
+          <svg viewBox="0 0 24 24">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>
